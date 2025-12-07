@@ -12,3 +12,4 @@ def test_navegacion_catalogo(driver):
     inventory = InventoryPage(driver)
     assert inventory.get_title() == "Products"
     assert inventory.get_item_count() > 0
+    
