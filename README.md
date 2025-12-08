@@ -1,52 +1,63 @@
-# Pre-Entrega de Proyecto: Automation Testing (Erick Conde)
+# Framework de Automatización Integral - Proyecto Final
 
-Este proyecto es la pre-entrega del curso de Automation Testing. El objetivo es automatizar los flujos básicos (Login, Catálogo y Carrito) del sitio web `saucedemo.com`.
+Este repositorio contiene un **Framework de Automatización de Pruebas** desarrollado en Python, que integra pruebas de Interfaz de Usuario (UI), de Servicios (API), y escenarios de negocio (BDD).
 
+El objetivo es garantizar la Calidad Continua (Continuous Quality) de las plataformas web y móvil.
 
-* **Python**: Lenguaje principal de programación.
-* **Selenium WebDriver**: Para la automatización e interacción con el navegador.
-* **Pytest**: Framework para la estructura y ejecución de las pruebas.
-* **pytest-html**: Plugin para generar reportes de prueba en formato HTML.
-* **webdriver-manager**: Para manejar automáticamente el `chromedriver`.
-* **Git y GitHub**: Para el control de versiones.
+---
 
-## Cómo Instalar y Ejecutar
+## ⚙️ Tecnologías y Estructura
 
-Sigue estos pasos para configurar el entorno y correr las pruebas.
+### Tecnologías Utilizadas
+* **Lenguaje:** Python 3.11+
+* **Framework de Testing:** Pytest
+* **Automatización UI:** Selenium WebDriver (Modo Headless en CI)
+* **Pruebas de API:** Biblioteca Requests
+* **BDD:** Behave (Gherkin)
+* **Integración Continua:** GitHub Actions
 
-### 1. Prerrequisitos
+### Estructura del Proyecto (Page Object Model)
+El código está organizado siguiendo el patrón **Page Object Model (POM)**:
+* `pages/`: Clases Page Object para la interacción UI.
+* `tests/`: Tests de UI principales.
+* `tests_api/`: Tests de servicios (endpoints GET, POST, DELETE).
+* `features/`: Archivos Gherkin (.feature) para BDD.
+* `.github/workflows/`: Contiene el pipeline de CI/CD (`ci_pipeline.yml`).
 
-* Tener Python 3.x instalado.
-* Tener Git instalado.
-* Tener Google Chrome instalado.
+---
 
-### 2. Instalación de Dependencias
+## 🏁 Instalación y Ejecución Local
 
-1.  Clona este repositorio:
+### Pre-requisitos
+1.  Tener Python 3.11 o superior instalado.
+2.  Tener Git instalado.
+
+### Instalación
+1.  Clonar el repositorio:
     ```bash
-    git clone [https://github.com/dreickdev/pre-entrega-automation-testing-ErickConde.git](https://github.com/dreickdev/pre-entrega-automation-testing-ErickConde.git)
+    git clone [ENLACE DE TU REPOSITORIO AQUÍ]
     ```
-2.  Navega a la carpeta del proyecto:
-    ```bash
-    cd pre-entrega-automation-testing-ErickConde
-    ```
-3.  (Recomendado) Crea un entorno virtual:
-    ```bash
-    python -m venv venv
-    # En Windows: venv\Scripts\activate
-    # En Mac/Linux: source venv/bin/activate
-    ```
-4.  Instala las librerías necesarias:
+2.  Instalar todas las dependencias (se requiere la librería behave, pytest, selenium, etc.):
     ```bash
     pip install -r requirements.txt
     ```
 
-### 3. Cómo Ejecutar las Pruebas
+### Ejecución de Pruebas (Comandos Clave)
+| Tipo de Prueba | Comando |
+| :--- | :--- |
+| **Suite Completa (UI, API, BDD)** | `pytest -v --html=reports/reporte_pytest.html --self-contained-html` |
+| **BDD (Behave)** | `behave -f html -o reports/reporte_bdd.html features/` |
+| **Tests Smoke (Pytest)** | `pytest -m smoke` |
+| **Tests por Tag (Ejemplo)** | `pytest -m regression` |
 
-Para ejecutar todas las pruebas y **generar el reporte HTML** en la carpeta `reports/`, usa el siguiente comando:
+---
 
-```bash
-pytest tests/test_saucedemo.py -v --html=reports/reporte.html
-```
-* `-v`: Modo "verbose" (muestra más detalles).
-* `--html=reports/reporte.html`: Crea el reporte en la carpeta `reports`.
+## 📊 Observabilidad y Calidad Continua (CI/CD)
+
+### Generación de Reportes
+* **Reportes HTML:** Pytest y Behave generan reportes HTML detallados en la carpeta `reports/`. El argumento `--self-contained-html` asegura que las capturas de pantalla se incluyan.
+* **Logging:** Se utiliza el módulo `logging` de Python para registrar los pasos clave de cada prueba.
+
+### Pipeline de Integración Continua (CI/CD)
+* El archivo `.github/workflows/ci_pipeline.yml` se ejecuta automáticamente en cada push o Pull Request.
+* El pipeline ejecuta la suite completa y sube los reportes y logs generados como **Artifacts** para su descarga y revisión.

@@ -9,4 +9,5 @@ venv/
 drivers/
 
 # Reportes generados
-*.html
+*.htmlreports/
+logs/

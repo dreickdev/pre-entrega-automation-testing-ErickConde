@@ -2,3 +2,8 @@ selenium
 pytest
 pytest-html
 webdriver-manager
+requests
+pytest-rerunfailures
+pytest-check
+behave 
+behave-html-formatter
