@@ -4,24 +4,26 @@ from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 from datetime import datetime
 
-# Carpeta para screenshots
+
 SCREENSHOT_DIR = "reports/screenshots"
 if not os.path.exists(SCREENSHOT_DIR):
     os.makedirs(SCREENSHOT_DIR)
 
 def before_all(context):
     """Se ejecuta una vez antes de todos los tests"""
-    # Configuración de Logging (opcional, si usas el logger de la clase 13)
-    # context.config.setup_logging()
+ 
     pass
 
 def before_scenario(context, scenario):
     """Se ejecuta antes de cada escenario: Abre el navegador"""
     options = webdriver.ChromeOptions()
     options.add_argument("--start-maximized")
-    # options.add_argument("--headless") 
-    
-    # Inicializamos el driver y lo guardamos en el contexto global
+    options.add_argument("--headless=new")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("window-size=1920,1080")
+    options.add_argument("--disable-gpu")
+
     context.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
     context.driver.implicitly_wait(5)
 
