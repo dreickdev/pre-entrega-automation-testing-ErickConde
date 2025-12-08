@@ -5,4 +5,5 @@ webdriver-manager
 requests
 pytest-rerunfailures
 pytest-check
-behave behave-html-formatter
+behave 
+behave-html-formatter
