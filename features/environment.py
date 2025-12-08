@@ -23,7 +23,8 @@ def before_scenario(context, scenario):
     options.add_argument("window-size=1920,1080")
     options.add_argument("--disable-gpu")
 
-    context.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+    #context.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+    context.driver = webdriver.Chrome(options=options)
     context.driver.implicitly_wait(5)
 
 def after_step(context, step):
