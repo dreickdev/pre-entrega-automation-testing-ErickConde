@@ -15,7 +15,6 @@ def before_all(context):
     pass
 
 def before_scenario(context, scenario):
-    """Se ejecuta antes de cada escenario: Abre el navegador"""
     options = webdriver.ChromeOptions()
     options.add_argument("--start-maximized")
     options.add_argument("--headless=new")
